@@ -131,48 +131,6 @@ For now, the UI loads normalized JSON files. By default:
 
 Replace the input paths in the top bar when you have real exports.
 
-## Connect A Phone Through LookinServer
-
-Before using `连接手机`:
-
-1. Install `Lookin.app` in `/Applications`.
-2. Build the native bridge:
-
-   ```bash
-   npm run collector:build
-   ```
-
-3. Run a TopTop Debug/QA build that integrates `LookinServer`.
-4. Connect the iPhone through USB and keep the target page open.
-5. Start the visual UI:
-
-   ```bash
-   npm run ui
-   ```
-
-6. Open `http://localhost:4317` and click `连接手机`.
-
-Optional fields:
-
-- `Bundle ID`: limits collection to a specific app, for example `com.taptap.toptop`.
-- `设备`: choose `真机 USB`, `模拟器`, or `自动`.
-
-On success, the collector writes `captured/current-lookin.json` and refreshes the canvas.
-
-Recommended review flow:
-
-1. Click a UI container in the hierarchy tree or phone canvas.
-2. Click `比较选中模块`.
-3. Review only that module's issues.
-4. Click `导出问题` to export the current module's issue sheet.
-
-If connection fails, confirm:
-
-- The TopTop build includes `LookinServer` and is not a Release/App Store build.
-- The app is foregrounded and not paused at a breakpoint.
-- The phone is trusted by this Mac.
-- No other Lookin client is occupying the same app connection.
-
 ## Use Lookin's Native UI
 
 For internal use, this repo also includes a modified Lookin client under `vendor/Lookin`.
